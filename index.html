@@ -8,20 +8,42 @@
   <head>
     <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <!-- ✅ Important for responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>KeyShotXR</title>
+
     <style type="text/css">
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #KeyShotXR {
+        width: 100vw;
+        height: 100vh;
+      }
+
       body { -ms-touch-action: none; }
     </style>
+
     <script type="text/javascript" src="aston martin cmf 1.bip.91/files/KeyShotXR.js"></script>
+
     <script type="text/javascript">
       var keyshotXR;
 
       function initKeyShotXR() {
         var nameOfDiv = "KeyShotXR";
         var folderName = "aston martin cmf 1.bip.91";
-        var viewPortWidth = 1096;
-        var viewPortHeight = 685;
+
+        // ✅ Make it dynamic instead of fixed
+        var viewPortWidth = window.innerWidth;
+        var viewPortHeight = window.innerHeight;
+
         var backgroundColor = "#000000";
         var uCount = 18;
         var vCount = 5;
@@ -39,19 +61,53 @@
         var downloadOnInteraction = false;
         var imageExtension = "jpg";
         var showLoading = true;
-        var loadingIcon = "ks_logo.png"; // Set to empty string for default icon.
-        var allowFullscreen = true; // Double-click in desktop browsers for fullscreen.
+        var loadingIcon = "ks_logo.png";
+        var allowFullscreen = true;
         var uReverse = false;
         var vReverse = false;
         var hotspots = {};
         var isIBooksWidget = false;
         
-        keyshotXR = new keyshotXR(nameOfDiv,folderName,viewPortWidth,viewPortHeight,backgroundColor,uCount,vCount,uWrap,vWrap,uMouseSensitivity,vMouseSensitivity,uStartIndex,vStartIndex,minZoom,maxZoom,rotationDamping,downScaleToBrowser,addDownScaleGUIButton,downloadOnInteraction,imageExtension,showLoading,loadingIcon,allowFullscreen,uReverse,vReverse,hotspots,isIBooksWidget);
+        keyshotXR = new keyshotXR(
+          nameOfDiv,
+          folderName,
+          viewPortWidth,
+          viewPortHeight,
+          backgroundColor,
+          uCount,
+          vCount,
+          uWrap,
+          vWrap,
+          uMouseSensitivity,
+          vMouseSensitivity,
+          uStartIndex,
+          vStartIndex,
+          minZoom,
+          maxZoom,
+          rotationDamping,
+          downScaleToBrowser,
+          addDownScaleGUIButton,
+          downloadOnInteraction,
+          imageExtension,
+          showLoading,
+          loadingIcon,
+          allowFullscreen,
+          uReverse,
+          vReverse,
+          hotspots,
+          isIBooksWidget
+        );
       }
 
+      // ✅ Re-adjust on resize (important)
       window.onload = initKeyShotXR;
+
+      window.onresize = function() {
+        location.reload();
+      };
     </script>
   </head>
+
   <body oncontextmenu="return false;">
     <div id="KeyShotXR"></div>
   </body>
